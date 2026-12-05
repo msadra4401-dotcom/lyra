@@ -1,0 +1,663 @@
+<!DOCTYPE html><html class="scroll-smooth" dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>استودیو لایرا | LyraDev — خدمات طراحی و توسعه محصول دیجیتال</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/morabba-font@v1.0.0/dist/font-face.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005cac",
+            "primary-accent": "#168BFA",
+            "tertiary-accent": "#20D6C2",
+            "tertiary-fixed": "#5afae5",
+            "inverse-primary": "#a6c8ff"
+          },
+          fontFamily: {
+            sans: ["'Vazirmatn'", "sans-serif"],
+            heading: ["'Noto Kufi Arabic'", "sans-serif"],
+            latin: ["'Inter'", "sans-serif"],
+            mono: ["'JetBrains Mono'", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    .kicker-latin {
+      font-family: 'Inter', sans-serif !important;
+      letter-spacing: 0.12em !important;
+    }
+    .lyra-srv-heading {
+      font-family: 'Morabba', 'Noto Kufi Arabic', sans-serif;
+    }
+    .lyra-srv-body {
+      font-family: 'Dana', 'Vazirmatn', 'Inter', sans-serif;
+    }
+    .lyra-srv-latin {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.16em;
+    }
+
+    /* ==========================================
+       SHARED-ELEMENT MORPH STAGE (#lyraMorphStage)
+       ========================================== */
+    #lyraMorphStage {
+      --accent: #168BFA;
+      transition: border-color 0.9s cubic-bezier(0.65, 0, 0.35, 1), box-shadow 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    #lyraMorphStage[data-state="0"] { --accent: #168BFA; }
+    #lyraMorphStage[data-state="1"] { --accent: #20D6C2; }
+    #lyraMorphStage[data-state="2"] { --accent: #a6c8ff; }
+
+    .lyra-stage-body {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .lyra-m-block {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: rgba(11, 14, 20, 0.7);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition:
+        left 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        top 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        width 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        height 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        border-radius 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        border-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+        box-shadow 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: left, top, width, height;
+    }
+
+    .lyra-m-block.m1 { transition-delay: 0ms; }
+    .lyra-m-block.m2 { transition-delay: 50ms; }
+    .lyra-m-block.m3 { transition-delay: 100ms; }
+    .lyra-m-block.m4 { transition-delay: 150ms; }
+    .lyra-m-block.m5 { transition-delay: 200ms; }
+
+    /* State 0: UI/UX Design System */
+    #lyraMorphStage[data-state="0"] .m1 { left: 0%;  top: 0%;  width: 58%; height: 46%; }
+    #lyraMorphStage[data-state="0"] .m2 { left: 60%; top: 0%;  width: 40%; height: 46%; }
+    #lyraMorphStage[data-state="0"] .m3 { left: 0%;  top: 48%; width: 58%; height: 24%; }
+    #lyraMorphStage[data-state="0"] .m4 { left: 60%; top: 48%; width: 40%; height: 24%; border-color: rgba(22, 139, 250, 0.35); background-color: rgba(22, 139, 250, 0.08); }
+    #lyraMorphStage[data-state="0"] .m5 { left: 0%;  top: 74%; width: 100%; height: 26%; }
+
+    /* State 1: Website & Store */
+    #lyraMorphStage[data-state="1"] .m1 { left: 0%;  top: 0%;  width: 100%; height: 12%; }
+    #lyraMorphStage[data-state="1"] .m2 { left: 0%;  top: 14%; width: 100%; height: 38%; border-color: rgba(32, 214, 194, 0.35); background-color: rgba(32, 214, 194, 0.08); }
+    #lyraMorphStage[data-state="1"] .m3 { left: 0%;  top: 54%; width: 32%;  height: 46%; }
+    #lyraMorphStage[data-state="1"] .m4 { left: 34%; top: 54%; width: 32%;  height: 46%; }
+    #lyraMorphStage[data-state="1"] .m5 { left: 68%; top: 54%; width: 32%;  height: 46%; }
+
+    /* State 2: Custom Software */
+    #lyraMorphStage[data-state="2"] .m1 { left: 0%;  top: 0%;  width: 22%; height: 100%; }
+    #lyraMorphStage[data-state="2"] .m2 { left: 24%; top: 0%;  width: 76%; height: 20%; }
+    #lyraMorphStage[data-state="2"] .m3 { left: 24%; top: 22%; width: 76%; height: 42%; }
+    #lyraMorphStage[data-state="2"] .m4 { left: 24%; top: 66%; width: 36%; height: 34%; }
+    #lyraMorphStage[data-state="2"] .m5 { left: 62%; top: 66%; width: 38%; height: 34%; }
+
+    /* Content layers inside each block */
+    .lyra-m-layer {
+      position: absolute;
+      inset: 0;
+      padding: clamp(8px, 1.4vw, 14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease 0ms;
+      overflow: hidden;
+    }
+    .lyra-m-layer.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 400ms ease 350ms;
+    }
+
+    /* Titlebar & caption text fade */
+    .lyra-chrome-fade {
+      transition: opacity 220ms ease;
+    }
+    .lyra-chrome-fade.is-fading {
+      opacity: 0;
+    }
+
+    @media (max-width: 639px) {
+      #lyraMorphStage {
+        height: 460px !important;
+      }
+      .lyra-m-layer {
+        padding: 8px;
+      }
+      .lyra-mobile-hide {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #lyraMorphStage,
+      .lyra-m-block,
+      .lyra-m-layer,
+      .lyra-m-layer.is-active,
+      .lyra-chrome-fade {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+<style id="lyra-visual-effects">
+  .lyra-cta-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .lyra-cta-shine::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    transition: left 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+  .lyra-cta-shine:hover::after {
+    left: 135%;
+  }
+  .lyra-srv-tab {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .lyra-srv-tab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(22, 139, 250, 0.14), 0 0 18px rgba(32, 214, 194, 0.08);
+  }
+  .lyra-h2-shimmer {
+    background: linear-gradient(110deg, #f8fafc 0%, #f8fafc 40%, #a6c8ff 50%, #f8fafc 60%, #f8fafc 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: lyraH2Shimmer 7s ease-in-out infinite;
+  }
+  @keyframes lyraH2Shimmer {
+    0%, 100% { background-position: 100% 0; }
+    50% { background-position: 0% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lyra-cta-shine::after {
+      display: none;
+    }
+    .lyra-srv-tab:hover {
+      transform: none;
+    }
+    .lyra-h2-shimmer {
+      animation: none;
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+    }
+  }
+</style></head>
+<body class="text-white antialiased selection:bg-[#5afae5] selection:text-[#0B1F44] overflow-x-hidden min-h-screen bg-[#0A0F1A]">
+<section class="relative z-10 w-full min-h-screen flex items-center text-white px-6 md:px-12 overflow-hidden antialiased bg-[#0A0F1A] py-12 md:py-16" dir="rtl" id="services-scene"><div aria-hidden="true" class="pointer-events-none absolute inset-0 z-50" style="opacity: 0.03;"><svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><filter id="lyra-grain"><feTurbulence baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" type="fractalNoise"></feTurbulence></filter><rect filter="url(#lyra-grain)" height="100%" width="100%"></rect></svg></div>
+<div class="absolute -top-32 right-1/4 w-[520px] h-[520px] rounded-full bg-[#168BFA]/15 blur-[140px] pointer-events-none transition-colors duration-1000" id="lyraSrvAmbient1"></div>
+<div class="absolute -bottom-32 left-1/4 w-[480px] h-[480px] rounded-full bg-[#20D6C2]/12 blur-[140px] pointer-events-none transition-colors duration-1000" id="lyraSrvAmbient2"></div>
+<div class="relative z-10 max-w-7xl mx-auto w-full">
+<!-- Section Header -->
+<div class="flex flex-col items-start text-right mb-12 md:mb-16">
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#121620] border border-white/[0.08] mb-4">
+<span class="w-2 h-2 rounded-full bg-[#20D6C2]"></span>
+<span class="lyra-srv-latin text-[11px] font-bold text-[#20D6C2] uppercase kicker-latin">WHAT WE CREATE</span>
+</div>
+<h2 class="lyra-srv-heading font-extrabold text-white text-[clamp(30px,3.4vw,46px)] leading-tight mb-3 tracking-tight lyra-h2-shimmer" style="color: rgb(248, 250, 252); text-shadow: rgba(226, 241, 255, 0.28) 0px 0px 24px;">از ایده تا محصول نهایی</h2>
+<p class="lyra-srv-body text-[15px] md:text-[17px] text-slate-300 max-w-2xl leading-[1.85]">سه حوزه تخصصی طراحی و توسعه که ایده‌ها را به تجربه‌ها و محصولات دیجیتال تبدیل می‌کنند.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-8 lg:gap-10 items-stretch">
+<!-- Right Side (in RTL visual order: order-1 lg:order-2): TRUE SHARED-ELEMENT MORPH STAGE -->
+<div class="w-full lg:w-[58%] order-1 lg:order-2 flex flex-col">
+<div class="relative w-full h-[460px] sm:h-[520px] lg:h-[560px] rounded-3xl bg-[#121620] border border-white/[0.09] shadow-[0_32px_80px_rgba(0,0,0,0.65)] overflow-hidden backdrop-blur-xl p-4 sm:p-6 flex flex-col gap-3.5" data-state="2" id="lyraMorphStage">
+<!-- Ambient glows -->
+<div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#168BFA]/20 blur-[90px] pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#20D6C2]/15 blur-[90px] pointer-events-none"></div>
+<!-- Persistent Titlebar -->
+<div class="relative z-10 flex items-center justify-between pb-3 border-b border-white/[0.1] shrink-0">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full shrink-0 transition-colors duration-700" style="background-color: var(--accent); box-shadow: 0 0 8px var(--accent);"></span>
+<span class="w-2.5 h-2.5 rounded-full border border-[#20D6C2] bg-[#20D6C2]/40 shrink-0"></span>
+<span class="w-2.5 h-2.5 rounded-full border border-white/30 bg-white/10 shrink-0"></span>
+<span class="lyra-chrome-fade font-mono text-[11px] text-slate-300 tracking-wider mr-2 truncate" id="lyraStageLabel">APP // SAAS_DASHBOARD.TSX</span>
+</div>
+<span class="lyra-chrome-fade shrink-0 px-2.5 py-1 rounded-md border border-white/20 bg-white/[0.06] backdrop-blur-md font-mono text-[10px] text-[#a6c8ff]" id="lyraStageBadge" style="border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent);">CUSTOM SOFTWARE</span>
+</div>
+<!-- Persistent Body Area with 5 Shared-Element Blocks -->
+<div class="lyra-stage-body relative z-10">
+<!-- BLOCK .m1 -->
+<div class="lyra-m-block m1">
+<!-- State 0: Typography -->
+<div class="lyra-m-layer" data-for="0">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[clamp(9px,1vw,11px)] text-[#a6c8ff]">TYPOGRAPHY</span>
+<span class="font-mono text-[clamp(9px,1vw,10px)] text-slate-400">Aa / اب</span>
+</div>
+<div class="space-y-1 text-right my-auto">
+<div class="text-[clamp(12px,1.4vw,15px)] font-extrabold text-white leading-tight truncate">تیتر اصلی محصول <span class="font-mono text-[9px] text-slate-400 font-normal">32px</span></div>
+<div class="lyra-mobile-hide text-[clamp(10px,1.1vw,12px)] text-slate-300 truncate">متن بدنه و خوانایی استاندارد <span class="font-mono text-[9px] text-slate-500">16px</span></div>
+</div>
+</div>
+<!-- State 1: Site Navbar -->
+<div class="lyra-m-layer !flex-row items-center justify-between" data-for="1">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#20D6C2]"></span>
+<span class="text-[clamp(10px,1.1vw,12px)] font-bold text-white">فروشگاه لایرا</span>
+</div>
+<div class="flex items-center gap-3 text-[clamp(9px,1vw,11px)] text-slate-300">
+<span class="lyra-mobile-hide">محصولات</span>
+<span class="lyra-mobile-hide">درباره ما</span>
+<span class="px-2 py-0.5 rounded-md bg-[#168BFA]/30 border border-[#168BFA]/60 text-white font-semibold">سبد خرید (۲)</span>
+</div>
+</div>
+<!-- State 2: Sidebar -->
+<div class="lyra-m-layer justify-start gap-2 text-right is-active" data-for="2">
+<span class="font-mono text-[9px] text-[#a6c8ff] tracking-wider uppercase mb-1 lyra-mobile-hide">MENU</span>
+<span class="text-[clamp(9px,1vw,11px)] font-bold text-[#20D6C2] px-2 py-1 rounded bg-[#20D6C2]/15 truncate">داشبورد</span>
+<span class="text-[clamp(9px,1vw,11px)] text-slate-300 px-2 py-1 truncate">کاربران</span>
+<span class="text-[clamp(9px,1vw,11px)] text-slate-400 px-2 py-1 truncate">گزارش‌ها</span>
+<span class="lyra-mobile-hide text-[clamp(9px,1vw,11px)] text-slate-400 px-2 py-1 truncate">تنظیمات</span>
+</div>
+</div>
+<!-- BLOCK .m2 -->
+<div class="lyra-m-block m2">
+<!-- State 0: Color Tokens -->
+<div class="lyra-m-layer" data-for="0">
+<span class="font-mono text-[clamp(9px,1vw,10px)] text-[#20D6C2]">COLOR TOKENS</span>
+<div class="grid grid-cols-3 gap-1.5 my-auto">
+<div class="flex flex-col items-center gap-1">
+<span class="w-full h-5 sm:h-6 rounded-md bg-[#005CAC] border border-white/30"></span>
+<span class="lyra-mobile-hide font-mono text-[8px] text-slate-400">#005CAC</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="w-full h-5 sm:h-6 rounded-md bg-[#168BFA] border border-white/30 shadow-[0_0_10px_rgba(22,139,250,0.4)]"></span>
+<span class="lyra-mobile-hide font-mono text-[8px] text-slate-400">#168BFA</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="w-full h-5 sm:h-6 rounded-md bg-[#20D6C2] border border-white/30 shadow-[0_0_10px_rgba(32,214,194,0.4)]"></span>
+<span class="lyra-mobile-hide font-mono text-[8px] text-slate-400">#20D6C2</span>
+</div>
+</div>
+</div>
+<!-- State 1: Hero Banner -->
+<div class="lyra-m-layer !flex-row items-center justify-between gap-3" data-for="1">
+<div class="space-y-1 flex-1 text-right min-w-0">
+<span class="inline-block text-[8px] font-mono px-2 py-0.5 rounded bg-[#20D6C2]/20 text-[#5afae5]">NEW COLLECTION</span>
+<div class="text-[clamp(11px,1.3vw,14px)] font-extrabold text-white truncate">نسل جدید محصولات دیجیتال</div>
+<span class="inline-block px-2.5 py-1 rounded-lg bg-[#20D6C2] text-[#0B1F44] text-[clamp(9px,1vw,10px)] font-bold mt-0.5">مشاهده فروشگاه</span>
+</div>
+<div class="lyra-mobile-hide w-20 h-14 rounded-xl border border-white/20 bg-[#0B0E14]/65 flex flex-col items-center justify-center font-mono text-[9px] text-[#a6c8ff] shrink-0">
+<span>HERO</span>
+<span>BANNER</span>
+</div>
+</div>
+<!-- State 2: KPI Row (3 stats) -->
+<div class="lyra-m-layer !grid grid-cols-3 gap-2 items-center is-active" data-for="2">
+<div class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-right">
+<span class="font-mono text-[8px] text-slate-400 block">USERS</span>
+<span class="font-mono text-[clamp(10px,1.2vw,13px)] font-bold text-[#20D6C2]">12.4K</span>
+</div>
+<div class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-right">
+<span class="font-mono text-[8px] text-slate-400 block">REVENUE</span>
+<span class="font-mono text-[clamp(10px,1.2vw,13px)] font-bold text-[#168BFA]">+38%</span>
+</div>
+<div class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-right">
+<span class="font-mono text-[8px] text-slate-400 block">UPTIME</span>
+<span class="font-mono text-[clamp(10px,1.2vw,13px)] font-bold text-white">99.9%</span>
+</div>
+</div>
+</div>
+<!-- BLOCK .m3 -->
+<div class="lyra-m-block m3">
+<!-- State 0: Buttons Row -->
+<div class="lyra-m-layer !flex-row items-center justify-between gap-2" data-for="0">
+<span class="px-2.5 py-1 rounded-lg bg-[#168BFA] text-white text-[clamp(9px,1vw,11px)] font-bold truncate">دکمه اصلی</span>
+<span class="px-2.5 py-1 rounded-lg border border-[#20D6C2]/50 text-[#5afae5] text-[clamp(9px,1vw,11px)] font-semibold truncate">ثانویه</span>
+<span class="lyra-mobile-hide px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-300 text-[10px] truncate">ورودی...</span>
+</div>
+<!-- State 1: Product Card 1 -->
+<div class="lyra-m-layer" data-for="1">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-md bg-[#20D6C2]/25 border border-[#20D6C2]/50"></span>
+<span class="text-[8px] px-1.5 py-0.5 rounded bg-[#20D6C2]/20 text-[#5afae5]">ویژه</span>
+</div>
+<div class="text-right mt-auto">
+<span class="text-[clamp(10px,1.1vw,12px)] font-bold text-white block truncate">قالب شرکتی</span>
+<span class="lyra-mobile-hide font-mono text-[9px] text-slate-300">۲,۴۰۰,۰۰۰ ت</span>
+</div>
+</div>
+<!-- State 2: Bar Chart -->
+<div class="lyra-m-layer is-active" data-for="2">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[9px] text-[#a6c8ff]">TRAFFIC ANALYTICS</span>
+<span class="font-mono text-[9px] text-[#20D6C2]">+24.8%</span>
+</div>
+<div class="flex-1 flex items-end justify-between gap-2 pt-2">
+<span class="w-full h-1/3 rounded-t-sm bg-[#168BFA]/40 border-t border-[#168BFA]"></span>
+<span class="w-full h-2/3 rounded-t-sm bg-[#168BFA]/60 border-t border-[#168BFA]"></span>
+<span class="w-full h-1/2 rounded-t-sm bg-[#20D6C2]/50 border-t border-[#20D6C2]"></span>
+<span class="w-full h-4/5 rounded-t-sm bg-[#20D6C2]/80 border-t border-[#5afae5]"></span>
+<span class="w-full h-3/5 rounded-t-sm bg-[#168BFA]/50 border-t border-[#168BFA]"></span>
+</div>
+</div>
+</div>
+<!-- BLOCK .m4 -->
+<div class="lyra-m-block m4">
+<!-- State 0: Component Card -->
+<div class="lyra-m-layer !flex-row items-center justify-between" data-for="0">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-5 h-5 rounded-md bg-[#20D6C2]/25 border border-[#20D6C2]/50 shrink-0"></span>
+<span class="text-[clamp(9px,1vw,11px)] font-semibold text-white truncate">کارت کامپوننت</span>
+</div>
+<span class="font-mono text-[9px] text-[#a6c8ff] shrink-0">v2.4</span>
+</div>
+<!-- State 1: Product Card 2 -->
+<div class="lyra-m-layer" data-for="1">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-md bg-[#168BFA]/25 border border-[#168BFA]/50"></span>
+<span class="text-[8px] px-1.5 py-0.5 rounded bg-[#168BFA]/20 text-[#a6c8ff]">پرفروش</span>
+</div>
+<div class="text-right mt-auto">
+<span class="text-[clamp(10px,1.1vw,12px)] font-bold text-white block truncate">پنل فروشگاهی</span>
+<span class="lyra-mobile-hide font-mono text-[9px] text-slate-300">۱,۸۵۰,۰۰۰ ت</span>
+</div>
+</div>
+<!-- State 2: Service Status List -->
+<div class="lyra-m-layer justify-center gap-1.5 text-[clamp(9px,1vw,10px)] is-active" data-for="2">
+<div class="flex items-center justify-between text-slate-200">
+<span class="truncate">احراز هویت</span>
+<span class="px-1.5 py-0.5 rounded bg-[#20D6C2]/20 text-[#20D6C2] font-mono text-[8px]">ACTIVE</span>
+</div>
+<div class="flex items-center justify-between text-slate-300 border-t border-white/[0.06] pt-1">
+<span class="truncate">درگاه API</span>
+<span class="px-1.5 py-0.5 rounded bg-[#168BFA]/20 text-[#a6c8ff] font-mono text-[8px]">SYNCED</span>
+</div>
+</div>
+</div>
+<!-- BLOCK .m5 -->
+<div class="lyra-m-block m5">
+<!-- State 0: Spacing & Radius Tokens Strip -->
+<div class="lyra-m-layer !flex-row items-center justify-between gap-2" data-for="0">
+<div class="flex items-center gap-1.5 sm:gap-2">
+<span class="font-mono text-[9px] text-slate-400 lyra-mobile-hide">SPACING:</span>
+<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-200">4</span>
+<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-200">8</span>
+<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-200">16</span>
+<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-200">24</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-mono text-[9px] text-[#20D6C2]">RADIUS</span>
+<span class="w-4 h-4 rounded-md border border-[#20D6C2]/60 bg-[#20D6C2]/15"></span>
+<span class="font-mono text-[9px] text-slate-300">12px</span>
+</div>
+</div>
+<!-- State 1: Product Card 3 -->
+<div class="lyra-m-layer" data-for="1">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-md bg-white/15 border border-white/25"></span>
+<span class="text-[8px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300">جدید</span>
+</div>
+<div class="text-right mt-auto">
+<span class="text-[clamp(10px,1.1vw,12px)] font-bold text-white block truncate">لندینگ پلاس</span>
+<span class="lyra-mobile-hide font-mono text-[9px] text-slate-300">۹۸۰,۰۰۰ ت</span>
+</div>
+</div>
+<!-- State 2: Uptime / Log Block -->
+<div class="lyra-m-layer justify-center gap-1 text-right font-mono text-[clamp(8px,0.95vw,10px)] is-active" data-for="2">
+<div class="flex items-center justify-between text-[#20D6C2]">
+<span>SYSTEM LOG</span>
+<span>200 OK</span>
+</div>
+<div class="text-slate-400 truncate">[14:02] Deploy v3.1</div>
+<div class="lyra-mobile-hide text-slate-400 truncate">[14:05] Cache warmed</div>
+</div>
+</div>
+</div>
+<!-- Persistent Caption Bar -->
+<div class="relative z-10 flex items-center justify-between pt-3 border-t border-white/[0.1] shrink-0">
+<p class="lyra-chrome-fade lyra-srv-body text-[12px] sm:text-[13px] font-semibold text-slate-200 truncate" id="lyraStageCaption">پنل‌های مدیریتی، API و داشبوردهای داده‌محور</p>
+<span class="lyra-chrome-fade font-mono text-[11px] shrink-0" id="lyraStageStateText" style="color: var(--accent);">STATE: 03 / 03</span>
+</div>
+</div>
+</div>
+<!-- Left Side (in RTL visual order: order-2 lg:order-1): Service Tabs -->
+<div aria-label="خدمات استودیو لایرا" class="w-full lg:w-[42%] order-2 lg:order-1 flex flex-col justify-between gap-4" role="tablist">
+<button aria-controls="lyraMorphStage" aria-selected="false" class="lyra-srv-tab group relative text-right rounded-2xl p-5 md:p-6 border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#168BFA] bg-[#121620] border-white/[0.07]" data-index="0" id="lyra-tab-0" onmouseenter="this.click()" role="tab" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-mono text-2xl font-black leading-none mt-1 text-slate-500">01</span>
+<div>
+<span class="lyra-srv-latin text-[10px] font-bold text-[#168BFA] block mb-1 kicker-latin">UI / UX DESIGN</span>
+<h3 class="lyra-srv-heading text-[18px] md:text-[20px] font-bold text-white leading-snug">طراحی رابط و تجربه کاربری</h3>
+<p class="lyra-srv-body text-[13px] md:text-[14px] text-slate-300 mt-1.5 leading-relaxed">وایرفریم، دیزاین سیستم توکن‌محور و پروتوتایپ‌های تعاملی در Figma.</p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/[0.08]">Design System</span>
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/[0.08]">Prototyping</span>
+</div>
+</div>
+</div>
+<svg class="w-5 h-5 rotate-180 shrink-0 mt-1 transition-transform duration-300 group-hover:-translate-x-1 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</div>
+</button>
+<button aria-controls="lyraMorphStage" aria-selected="false" class="lyra-srv-tab group relative text-right rounded-2xl p-5 md:p-6 hover:bg-[#171C28] border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#20D6C2] bg-[#121620] border-white/[0.07]" data-index="1" id="lyra-tab-1" onmouseenter="this.click()" role="tab" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-mono text-2xl font-black leading-none mt-1 text-slate-500">02</span>
+<div>
+<span class="lyra-srv-latin text-[10px] font-bold text-[#20D6C2] block mb-1 kicker-latin">WEB DESIGN &amp; DEVELOPMENT</span>
+<h3 class="lyra-srv-heading text-[18px] md:text-[20px] font-bold text-white leading-snug">طراحی و توسعه وب‌سایت</h3>
+<p class="lyra-srv-body text-[13px] md:text-[14px] mt-1.5 leading-relaxed text-slate-300">وب‌سایت‌های سازمانی، فروشگاهی و لندینگ‌های پرسرعت و سئومحور.</p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/[0.08]">Frontend</span>
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/[0.08]">E-Commerce</span>
+</div>
+</div>
+</div>
+<svg class="w-5 h-5 rotate-180 shrink-0 mt-1 transition-transform duration-300 group-hover:-translate-x-1 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</div>
+</button>
+<button aria-controls="lyraMorphStage" aria-selected="true" class="lyra-srv-tab group relative text-right rounded-2xl p-5 md:p-6 hover:bg-[#171C28] border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#20D6C2] bg-[#171C28] border-[#168BFA]/60 shadow-[0_12px_36px_rgba(22,139,250,0.16)]" data-index="2" id="lyra-tab-2" onmouseenter="this.click()" role="tab" type="button">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4">
+<span class="font-mono text-2xl font-black leading-none mt-1 text-[#168BFA]">03</span>
+<div>
+<span class="lyra-srv-latin text-[10px] font-bold text-[#a6c8ff] block mb-1 kicker-latin">CUSTOM SOFTWARE DEVELOPMENT</span>
+<h3 class="lyra-srv-heading text-[18px] md:text-[20px] font-bold text-white leading-snug">توسعه نرم‌افزار اختصاصی</h3>
+<p class="lyra-srv-body text-[13px] md:text-[14px] mt-1.5 leading-relaxed text-slate-300">پنل‌های مدیریت، داشبوردهای تحلیلی و اتوماسیون‌های سازمانی مقیاس‌پذیر.</p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/[0.08]">Dashboards</span>
+<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/[0.08]">API &amp; SaaS</span>
+</div>
+</div>
+</div>
+<svg class="w-5 h-5 rotate-180 shrink-0 mt-1 transition-transform duration-300 group-hover:-translate-x-1 text-[#168BFA]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</div>
+</button>
+</div>
+</div>
+<!-- CTA Row -->
+<div class="mt-12 md:mt-14 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="lyra-srv-body text-[15px] md:text-[16px] text-slate-300">برای انتخاب مسیر مناسب پروژه‌تان، با ما صحبت کنید.</p>
+<a class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-[#168BFA] to-[#005CAC] hover:from-[#20D6C2] hover:to-[#168BFA] text-white text-[14px] md:text-[15px] font-bold transition-all duration-300 shadow-[0_8px_24px_rgba(22,139,250,0.3)] hover:shadow-[0_16px_40px_rgba(0,92,172,0.5)] lyra-cta-shine" href="#consultation-form">
+<span>درخواست مشاوره پروژه</span>
+<svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</a>
+</div>
+</div>
+<script>
+    (function() {
+      var section = document.getElementById('services-scene');
+      var stage = document.getElementById('lyraMorphStage');
+      if (!section || !stage) return;
+
+      var tabs = section.querySelectorAll('.lyra-srv-tab');
+      var layers = stage.querySelectorAll('.lyra-m-layer');
+      var labelEl = document.getElementById('lyraStageLabel');
+      var badgeEl = document.getElementById('lyraStageBadge');
+      var captionEl = document.getElementById('lyraStageCaption');
+      var stateTextEl = document.getElementById('lyraStageStateText');
+
+      var chromeMeta = [
+        {
+          label: 'FIGMA // DESIGN_SYSTEM.01',
+          badge: 'UI / UX SYSTEM',
+          caption: 'از وایرفریم تا تجربه‌ای که می‌توان لمس کرد',
+          stateText: 'STATE: 01 / 03'
+        },
+        {
+          label: 'BROWSER // STOREFRONT_V2.HTML',
+          badge: 'WEB & E-COMMERCE',
+          caption: 'معماری واکنش‌گرا، سریع و سئومحور',
+          stateText: 'STATE: 02 / 03'
+        },
+        {
+          label: 'APP // SAAS_DASHBOARD.TSX',
+          badge: 'CUSTOM SOFTWARE',
+          caption: 'پنل‌های مدیریتی، API و داشبوردهای داده‌محور',
+          stateText: 'STATE: 03 / 03'
+        }
+      ];
+
+      var current = 0;
+      var timer = null;
+      var isPaused = false;
+      var inView = true;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function updateChrome(idx) {
+        var m = chromeMeta[idx];
+        var els = [labelEl, badgeEl, captionEl, stateTextEl];
+        if (reduced) {
+          if (labelEl) labelEl.textContent = m.label;
+          if (badgeEl) badgeEl.textContent = m.badge;
+          if (captionEl) captionEl.textContent = m.caption;
+          if (stateTextEl) stateTextEl.textContent = m.stateText;
+          return;
+        }
+        els.forEach(function(el) { if (el) el.classList.add('is-fading'); });
+        setTimeout(function() {
+          if (labelEl) labelEl.textContent = m.label;
+          if (badgeEl) badgeEl.textContent = m.badge;
+          if (captionEl) captionEl.textContent = m.caption;
+          if (stateTextEl) stateTextEl.textContent = m.stateText;
+          els.forEach(function(el) { if (el) el.classList.remove('is-fading'); });
+        }, 200);
+      }
+
+      function setScene(idx) {
+        current = idx;
+        stage.dataset.state = String(idx);
+
+        layers.forEach(function(layer) {
+          if (layer.getAttribute('data-for') === String(idx)) {
+            layer.classList.add('is-active');
+          } else {
+            layer.classList.remove('is-active');
+          }
+        });
+
+        updateChrome(idx);
+
+        tabs.forEach(function(t, i) {
+          var active = (i === idx);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          var num = t.querySelector('span.font-mono');
+          var arrow = t.querySelector('svg');
+          if (active) {
+            t.classList.remove('bg-[#121620]', 'border-white/[0.07]');
+            t.classList.add('bg-[#171C28]', 'border-[#168BFA]/60', 'shadow-[0_12px_36px_rgba(22,139,250,0.16)]');
+            if (num) { num.classList.remove('text-slate-500'); num.classList.add('text-[#168BFA]'); }
+            if (arrow) { arrow.classList.remove('text-slate-500'); arrow.classList.add('text-[#168BFA]'); }
+          } else {
+            t.classList.add('bg-[#121620]', 'border-white/[0.07]');
+            t.classList.remove('bg-[#171C28]', 'border-[#168BFA]/60', 'shadow-[0_12px_36px_rgba(22,139,250,0.16)]');
+            if (num) { num.classList.add('text-slate-500'); num.classList.remove('text-[#168BFA]'); }
+            if (arrow) { arrow.classList.add('text-slate-500'); arrow.classList.remove('text-[#168BFA]'); }
+          }
+        });
+      }
+
+      function startTimer() {
+        if (reduced || timer || isPaused || !inView || document.hidden) return;
+        timer = setInterval(function() {
+          setScene((current + 1) % tabs.length);
+        }, 7000);
+      }
+
+      function stopTimer() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      tabs.forEach(function(t, i) {
+        t.addEventListener('click', function() {
+          stopTimer();
+          setScene(i);
+          startTimer();
+        });
+        t.addEventListener('keydown', function(e) {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var next = (i + 1) % tabs.length;
+            tabs[next].focus();
+            stopTimer();
+            setScene(next);
+            startTimer();
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            var prev = (i - 1 + tabs.length) % tabs.length;
+            tabs[prev].focus();
+            stopTimer();
+            setScene(prev);
+            startTimer();
+          }
+        });
+      });
+
+      section.addEventListener('mouseenter', function() { isPaused = true; stopTimer(); });
+      section.addEventListener('mouseleave', function() { isPaused = false; startTimer(); });
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) { stopTimer(); } else { startTimer(); }
+      });
+
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) { startTimer(); } else { stopTimer(); }
+        }, { threshold: 0.25 });
+        obs.observe(section);
+      }
+
+      setScene(0);
+      startTimer();
+    })();
+  </script>
+</section>
+
+
+</body></html>
